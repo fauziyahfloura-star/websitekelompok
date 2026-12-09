@@ -39,7 +39,7 @@
                 ⌕ Cari spare part...
             </a>
             <a href="#sparepart" class="cart-link">🛒</a>
-            <a href="#footer" class="login-btn">♟ Login / Daftar</a>
+           <a href="{{ route('login') }}" class="login-btn">♟ Login / Daftar</a>
         </div>
     </header>
 
