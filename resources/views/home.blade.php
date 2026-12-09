@@ -38,7 +38,7 @@
             <a href="#sparepart" class="search-btn">
                 ⌕ Cari spare part...
             </a>
-            <a href="#sparepart" class="cart-link">🛒</a>
+            <a href="#keranjang" class="cart-link">🛒</a>
            <a href="{{ route('login') }}" class="login-btn">♟ Login / Daftar</a>
         </div>
     </header>
@@ -377,21 +377,11 @@
             });
         });
 
-        document.getElementById('showAll').addEventListener('click', () => {
-            filterProducts('semua');
+    document.querySelectorAll('.cart-btn').forEach(button => {
+        button.addEventListener('click', () => {
+            window.location.href = "{{ route('login') }}";
         });
-
-        document.getElementById('showCategories').addEventListener('click', () => {
-            filterProducts('semua');
-        });
-
-        document.querySelectorAll('.cart-btn').forEach(button => {
-            button.addEventListener('click', () => {
-                const product = button.dataset.product;
-                message.textContent =
-                    `${product} dipilih. Fitur keranjang masih berupa demo.`;
-            });
-        });
+    });
     </script>
 
 </body>

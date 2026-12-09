@@ -368,7 +368,8 @@
 
                 </div>
 
-                <form onsubmit="return false;">
+                <form method="POST" action="{{ route('login') }}">
+                    @csrf
 
                     <div class="input-group">
                         <input
