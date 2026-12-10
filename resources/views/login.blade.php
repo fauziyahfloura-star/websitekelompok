@@ -374,6 +374,8 @@
                     <div class="input-group">
                         <input
                             type="email"
+                            name="email"
+                            value="{{ old('email') }}"
                             placeholder="✉   Masukkan email"
                             required
                         >
@@ -382,10 +384,17 @@
                     <div class="input-group">
                         <input
                             type="password"
+                            name="password"
                             placeholder="🔒   Masukkan password"
                             required
                         >
                     </div>
+
+                    @if ($errors->any())
+                        <p style="color: #a20f46; font-size: 12px; margin-bottom: 10px;">
+                            {{ $errors->first() }}
+                        </p>
+                    @endif
 
                     <button type="submit" class="btn-login">
                         Login

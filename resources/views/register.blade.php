@@ -348,45 +348,68 @@
 
                 </div>
 
-                <form onsubmit="return false;">
+               
+            <form action="{{ route('register.process') }}" method="POST">
+                @csrf
 
-                    <div class="input-group">
-                        <input
-                            type="text"
-                            placeholder="♙   Nama Lengkap"
-                            required
-                        >
+                <!-- NAMA LENGKAP -->
+                <div class="input-group">
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="♙   Nama Lengkap"
+                        value="{{ old('name') }}"
+                        required
+                    >
+                </div>
+
+                <!-- EMAIL -->
+                <div class="input-group">
+                    <input
+                        type="email"
+                        name="email"
+                        placeholder="✉   Masukkan email"
+                        value="{{ old('email') }}"
+                        required
+                    >
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="input-group">
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="🔒   Buat password"
+                        required
+                    >
+                </div>
+
+                <!-- KONFIRMASI PASSWORD -->
+                <div class="input-group">
+                    <input
+                        type="password"
+                        name="password_confirmation"
+                        placeholder="🔒   Konfirmasi password"
+                        required
+                    >
+                </div>
+
+                <!-- PESAN ERROR -->
+                @if ($errors->any())
+                    <div style="color: red; margin-bottom: 12px;">
+                        @foreach ($errors->all() as $error)
+                            <p>{{ $error }}</p>
+                        @endforeach
                     </div>
+                @endif
 
-                    <div class="input-group">
-                        <input
-                            type="email"
-                            placeholder="✉   Masukkan email"
-                            required
-                        >
-                    </div>
+                <!-- TOMBOL DAFTAR -->
+                <button type="submit" class="btn-register">
+                    Daftar Sekarang
+                </button>
 
-                    <div class="input-group">
-                        <input
-                            type="password"
-                            placeholder="🔒   Buat password"
-                            required
-                        >
-                    </div>
+            </form>
 
-                    <div class="input-group">
-                        <input
-                            type="password"
-                            placeholder="🔒   Konfirmasi password"
-                            required
-                        >
-                    </div>
-
-                    <button type="submit" class="btn-register">
-                        Daftar Sekarang
-                    </button>
-
-                </form>
 
                 <p class="switch">
                     Sudah punya akun?
