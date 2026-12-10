@@ -22,24 +22,25 @@
             </div>
         </a>
 
-        <nav class="nav-menu">
-    <a href="#home">Beranda</a>
-    <a href="#layanan">Layanan</a>
-    <a href="#sparepart">Spare Part</a>
-    <a href="#booking">Booking</a>
-    <a href="#tentang">Tentang</a>
-
-    @auth
-    <a href="#profil">Profil</a>
-    @endauth
-    </nav>
+      <nav class="nav-menu">
+            <a href="#home">Beranda</a>
+            <a href="#layanan">Layanan</a>
+            <a href="#sparepart">Spare Part</a>
+            <a href="#booking">Booking</a>
+            <a href="#tentang">Tentang</a>
+        </nav>
 
         <div class="nav-actions">
             <a href="#sparepart" class="search-btn">
                 ⌕ Cari spare part...
             </a>
             <a href="#keranjang" class="cart-link">🛒</a>
-           <a href="{{ route('login') }}" class="login-btn">♟ Login / Daftar</a>
+
+            @auth
+                <a href="#profil" class="login-btn">♟ {{ Auth::user()->name }}</a>
+            @else
+                <a href="{{ route('login') }}" class="login-btn">♟ Login / Daftar</a>
+            @endauth
         </div>
     </header>
 
@@ -300,24 +301,88 @@
         </div>
     </section>
 
-    @auth
-<section class="section" id="profil">
-    <div class="section-heading">
-        <div>
-            <h2>Profil Saya</h2>
-            <p>Informasi akun dan riwayat servis kamu.</p>
+        @auth
+    <section class="section" id="profil">
+        <div class="section-heading">
+            <div>
+                <h2>Profil & Pengaturan Akun</h2>
+                <p>Kelola informasi akun, tampilan web, dan riwayat servis kamu.</p>
+            </div>
         </div>
-    </div>
 
-    <h3>{{ Auth::user()->name }}</h3>
-    <p>{{ Auth::user()->email }}</p>
+        @if(session('success'))
+            <div style="background: #d1fae5; color: #065f46; padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-weight: 600;">
+                {{ session('success') }}
+            </div>
+        @endif
 
-    <div class="history-card">
-        <h3>📋 Riwayat Servis</h3>
-        <p>Catatan servis motor yang pernah kamu lakukan.</p>
-    </div>
-</section>
-@endauth
+        <div class="profile-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+
+            <!-- KARTU 1: EDIT PROFIL & LOGOUT -->
+            <div class="history-card" style="padding: 20px; border-radius: 14px; border: 1px solid #e5e7eb;">
+                <h3>👤 Pengaturan Profil</h3>
+                <form action="{{ route('profile.update') }}" method="POST" style="margin-top: 12px;">
+                    @csrf
+                    @method('PUT')
+
+                    <div style="margin-bottom: 12px;">
+                        <label style="display: block; font-size: 14px; margin-bottom: 4px;">Nama Lengkap</label>
+                        <input type="text" name="name" value="{{ Auth::user()->name }}" required
+                            style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    </div>
+
+                    <div style="margin-bottom: 14px;">
+                        <label style="display: block; font-size: 14px; margin-bottom: 4px;">Email</label>
+                        <input type="email" name="email" value="{{ Auth::user()->email }}" required
+                            style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc; box-sizing: border-box;">
+                    </div>
+
+                    <button type="submit" class="btn" style="border: none; cursor: pointer;">
+                        Simpan Perubahan
+                    </button>
+                </form>
+
+                <hr style="margin: 18px 0; border: 0; border-top: 1px solid #e5e7eb;">
+
+                <form action="{{ route('logout') }}" method="POST" style="margin: 0;">
+                    @csrf
+                    <button type="submit" class="login-btn" style="border: none; cursor: pointer; width: 100%; text-align: center;">
+                        🚪 Logout dari Akun
+                    </button>
+                </form>
+            </div>
+
+            <!-- KARTU 2: PENGATURAN TAMPILAN WEB -->
+            <div class="history-card" style="padding: 20px; border-radius: 14px; border: 1px solid #e5e7eb;">
+                <h3>🎨 Pengaturan Tampilan</h3>
+                <p style="font-size: 14px; margin-bottom: 14px;">Sesuaikan kenyamanan tampilan website Bengkel Nyonya Ahwei.</p>
+
+                <div style="margin-bottom: 14px;">
+                    <label style="display: block; font-size: 14px; margin-bottom: 6px;">Tema Warna</label>
+                    <select id="themeSelect" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc;">
+                        <option value="light">☀️ Mode Terang (Default)</option>
+                        <option value="dark">🌙 Mode Gelap</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label style="display: block; font-size: 14px; margin-bottom: 6px;">Ukuran Teks</label>
+                    <select id="fontSizeSelect" style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 1px solid #ccc;">
+                        <option value="normal">Normal</option>
+                        <option value="large">Besar (Lebih Mudah Dibaca)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- KARTU 3: RIWAYAT SERVIS -->
+            <div class="history-card" style="padding: 20px; border-radius: 14px; border: 1px solid #e5e7eb;">
+                <h3>📋 Riwayat Servis</h3>
+                <p style="font-size: 14px;">Catatan servis motor yang pernah kamu lakukan di Bengkel Nyonya Ahwei akan tampil di sini.</p>
+            </div>
+
+        </div>
+    </section>
+    @endauth
 
     <!-- FOOTER -->
     <footer id="footer">
@@ -382,6 +447,43 @@
             window.location.href = "{{ route('login') }}";
         });
     });
+        // Pengaturan Tampilan (Dark Mode & Ukuran Teks)
+    const themeSelect = document.getElementById('themeSelect');
+    const fontSizeSelect = document.getElementById('fontSizeSelect');
+
+    function applyPreferences() {
+        const savedTheme = localStorage.getItem('ahwei_theme') || 'light';
+        const savedFont = localStorage.getItem('ahwei_font') || 'normal';
+
+        if (savedTheme === 'dark') {
+            document.body.style.backgroundColor = '#18181b';
+            document.body.style.color = '#f4f4f5';
+        } else {
+            document.body.style.backgroundColor = '';
+            document.body.style.color = '';
+        }
+
+        document.documentElement.style.fontSize = savedFont === 'large' ? '18px' : '16px';
+
+        if (themeSelect) themeSelect.value = savedTheme;
+        if (fontSizeSelect) fontSizeSelect.value = savedFont;
+    }
+
+    if (themeSelect) {
+        themeSelect.addEventListener('change', (e) => {
+            localStorage.setItem('ahwei_theme', e.target.value);
+            applyPreferences();
+        });
+    }
+
+    if (fontSizeSelect) {
+        fontSizeSelect.addEventListener('change', (e) => {
+            localStorage.setItem('ahwei_font', e.target.value);
+            applyPreferences();
+        });
+    }
+
+    applyPreferences();
     </script>
 
 </body>
