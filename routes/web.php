@@ -56,3 +56,7 @@ Route::get('/admin', function () {
 
     return view('admin.dashboard');
 })->middleware('auth')->name('admin.dashboard');
+
+Route::get('/keranjang', function () {
+    return view('keranjang');
+})->name('keranjang');

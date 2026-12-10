@@ -685,3 +685,422 @@ footer small {
         text-align: left;
     }
 }
+
+
+/* KERANJANG BELANJA */
+
+.cart-link {
+    position: relative;
+    font-size: 23px;
+    text-decoration: none;
+}
+
+#cart-count {
+    position: absolute;
+    top: -9px;
+    right: -10px;
+    background: #A20D3A;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-section {
+    scroll-margin-top: 25px;
+}
+
+.cart-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+#cart-items,
+.cart-summary {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-info h3 {
+    font-size: 15px;
+}
+
+.cart-item-info p {
+    color: #A20D3A;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.quantity-control button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: #FCE8E5;
+    color: #A20D3A;
+    font-weight: bold;
+}
+
+.remove-item {
+    border: none;
+    background: transparent;
+    color: #dc2626;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.cart-summary h3 {
+    color: #65152F;
+    margin-bottom: 18px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.total-row {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    color: #A20D3A;
+    font-size: 16px;
+}
+
+#checkout-btn {
+    width: 100%;
+    padding: 13px;
+    background: #A20D3A;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: 800;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+#checkout-btn:hover {
+    background: #65152F;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.empty-cart span {
+    font-size: 50px;
+}
+
+.empty-cart p {
+    color: #777;
+    margin: 10px 0;
+}
+
+.continue-shopping {
+    color: #A20D3A;
+    font-weight: 800;
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .cart-container {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-item img {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+
+/* HALAMAN KERANJANG */
+
+.cart-page {
+    padding: 45px 5%;
+    min-height: 65vh;
+}
+
+.cart-page-heading {
+    margin-bottom: 30px;
+}
+
+.cart-page-heading h1 {
+    color: #A20D3A;
+    font-size: 30px;
+    margin: 18px 0 5px;
+}
+
+.cart-page-heading p {
+    color: #777;
+}
+
+.back-link {
+    color: #A20D3A;
+    font-weight: 700;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.cart-products,
+.cart-summary {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.cart-products h2,
+.cart-summary h2 {
+    color: #65152F;
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-info h3 {
+    font-size: 15px;
+    color: #65152F;
+}
+
+.cart-item-info p {
+    color: #A20D3A;
+    font-weight: 800;
+    margin-top: 5px;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.quantity-control button {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: 50%;
+    background: #FCE8E5;
+    color: #A20D3A;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.remove-item {
+    border: none;
+    background: none;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.cart-summary hr {
+    border: none;
+    border-top: 1px solid #eee;
+}
+
+.summary-row.total {
+    color: #A20D3A;
+    font-size: 16px;
+}
+
+#checkout-btn {
+    width: 100%;
+    padding: 14px;
+    background: #A20D3A;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+#checkout-btn:hover {
+    background: #65152F;
+}
+
+.cart-note {
+    font-size: 11px;
+    color: #888;
+    margin-top: 12px;
+    text-align: center;
+}
+
+.empty-cart {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.empty-cart div {
+    font-size: 55px;
+}
+
+.empty-cart h3 {
+    margin: 12px 0;
+    color: #65152F;
+}
+
+.empty-cart p {
+    color: #888;
+    margin-bottom: 18px;
+}
+
+.empty-cart a {
+    color: #A20D3A;
+    font-weight: 800;
+}
+
+@media (max-width: 800px) {
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .cart-page-heading h1 {
+        font-size: 23px;
+    }
+
+    .cart-item {
+        gap: 10px;
+    }
+
+    .cart-item img {
+        width: 65px;
+        height: 65px;
+    }
+}
+
+/* POPUP KERANJANG */
+
+.cart-toast {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 340px;
+    max-width: calc(100% - 30px);
+    padding: 16px;
+    background: #fff;
+    border-left: 5px solid #A20D3A;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(30px);
+    transition: .3s ease;
+}
+
+.cart-toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.toast-icon {
+    width: 35px;
+    height: 35px;
+    background: #e7f5ea;
+    color: #218548;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.toast-content {
+    flex: 1;
+}
+
+.toast-content strong {
+    color: #65152F;
+    font-size: 14px;
+}
+
+.toast-content p {
+    color: #777;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.cart-toast button {
+    border: none;
+    background: none;
+    color: #888;
+    font-size: 22px;
+    cursor: pointer;
+}

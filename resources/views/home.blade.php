@@ -34,7 +34,11 @@
             <a href="#sparepart" class="search-btn">
                 ⌕ Cari spare part...
             </a>
-            <a href="#keranjang" class="cart-link">🛒</a>
+            
+            <a href="{{ route('keranjang') }}" class="cart-link">
+                🛒
+                <span id="cart-count">0</span>
+            </a>
 
             @auth
                 <a href="#profil" class="login-btn">♟ {{ Auth::user()->name }}</a>
@@ -101,16 +105,16 @@
         </a>
     </section>
 
-<!-- REKOMENDASI PRODUK -->
-    <section class="section" id="sparepart">
-        <div class="section-heading">
-            <div>
-                <h2>🌿 Produk Terlaris</h2>
-                <p>Spare part pilihan yang paling diminati pelanggan.</p>
+    <!-- REKOMENDASI PRODUK -->
+        <section class="section" id="sparepart">
+            <div class="section-heading">
+                <div>
+                    <h2>🌿 Produk Terlaris</h2>
+                    <p>Spare part pilihan yang paling diminati pelanggan.</p>
+                </div>
             </div>
-        </div>
 
-        <div class="product-grid" id="productGrid">
+            <div class="product-grid" id="productGrid">
 
             <article class="product-card" data-category="busi">
                 <img src="{{ asset('images/busi.png') }}" alt="Busi NGK">
@@ -235,6 +239,41 @@
         </div>
 
         <p class="product-message" id="productMessage" role="status"></p>
+    </section>
+
+    <!-- HALAMAN KERANJANG -->
+    <section class="section cart-section" id="keranjang">
+        <div class="section-heading">
+            <div>
+                <h2>🛒 Keranjang Belanja</h2>
+                <p>Periksa kembali produk pilihanmu.</p>
+            </div>
+            <a href="#sparepart" class="continue-shopping">
+                ← Lanjut Belanja
+            </a>
+        </div>
+
+        <div class="cart-container">
+            <div id="cart-items"></div>
+
+            <div class="cart-summary">
+                <h3>Ringkasan Belanja</h3>
+
+                <div class="summary-row">
+                    <span>Total Produk</span>
+                    <strong id="cart-total-items">0</strong>
+                </div>
+
+                <div class="summary-row total-row">
+                    <span>Total Harga</span>
+                    <strong id="cart-total-price">Rp 0</strong>
+                </div>
+
+                <button type="button" id="checkout-btn">
+                    Checkout →
+                </button>
+            </div>
+        </div>
     </section>
 
     <!-- KATEGORI -->
@@ -442,11 +481,88 @@
             });
         });
 
-    document.querySelectorAll('.cart-btn').forEach(button => {
-        button.addEventListener('click', () => {
-            window.location.href = "{{ route('login') }}";
+        function getCart() {
+            return JSON.parse(localStorage.getItem('ahwei_cart') || '[]');
+        }
+
+        // Update angka ikon keranjang
+        function updateCartCount() {
+            const cart = getCart();
+
+            const total = cart.reduce((sum, item) => {
+                return sum + Number(item.qty || 0);
+            }, 0);
+
+            const badge = document.getElementById('cart-count');
+
+            if (badge) {
+                badge.textContent = total;
+            }
+        }
+
+        // Event tombol tambah produk
+        const productGrid = document.getElementById('productGrid');
+
+        if (productGrid) {
+            productGrid.addEventListener('click', function(e) {
+
+                const button = e.target.closest('.cart-btn');
+
+                if (!button) return;
+
+                const card = button.closest('.product-card');
+
+                const name = card.querySelector('h3').textContent.trim();
+
+                const price = Number(
+                    card.querySelector('.product-bottom strong')
+                        .textContent.replace(/\D/g, '')
+                );
+
+                const image = card.querySelector('img').src;
+
+                let cart = getCart();
+
+                const existing = cart.find(item => item.name === name);
+
+                if (existing) {
+                    existing.qty += 1;
+                } else {
+                    cart.push({
+                        name: name,
+                        price: price,
+                        image: image,
+                        qty: 1
+                    });
+                }
+
+                localStorage.setItem(
+                    'ahwei_cart',
+                    JSON.stringify(cart)
+                );
+
+                updateCartCount();
+                showCartToast(name);
+
+                const message = document.getElementById('productMessage');
+
+                if (message) {
+                    message.textContent =
+                        name + ' berhasil ditambahkan ke keranjang!';
+                }
+            });
+        }
+
+        // Update angka saat halaman dibuka
+        updateCartCount();
+
+        // Update jika keranjang berubah dari tab lain
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'ahwei_cart') {
+                updateCartCount();
+            }
         });
-    });
+
         // Pengaturan Tampilan (Dark Mode & Ukuran Teks)
     const themeSelect = document.getElementById('themeSelect');
     const fontSizeSelect = document.getElementById('fontSizeSelect');
@@ -484,7 +600,44 @@
     }
 
     applyPreferences();
+
+        let toastTimer;
+
+        function showCartToast(productName) {
+            const toast = document.getElementById('cart-toast');
+            const message = document.getElementById('toast-message');
+
+            message.textContent = productName + ' berhasil masuk ke keranjang!';
+
+            toast.classList.add('show');
+
+            clearTimeout(toastTimer);
+
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function closeCartToast() {
+            document.getElementById('cart-toast')
+                .classList.remove('show');
+
+            clearTimeout(toastTimer);
+        }
     </script>
+
+    <div id="cart-toast" class="cart-toast">
+        <div class="toast-icon">✓</div>
+
+        <div class="toast-content">
+            <strong>Berhasil ditambahkan!</strong>
+            <p id="toast-message">
+                Produk masuk ke keranjang.
+            </p>
+        </div>
+
+        <button onclick="closeCartToast()">×</button>
+    </div>
 
 </body>
 </html>
