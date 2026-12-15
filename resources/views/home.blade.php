@@ -276,67 +276,71 @@
         </div>
     </section>
 
-    <!-- KATEGORI -->
-    <section class="category-section" id="kategori">
-        <div class="section-heading">
-            <div>
-                <h2>Kategori Spare Part</h2>
-                <p>Pilih kebutuhan motor kamu.</p>
-            </div>
+<!-- KATEGORI -->
+<section class="category-section" id="kategori">
+    <div class="section-heading">
+        <div>
+            <h2>Kategori Spare Part</h2>
+            <p>Pilih kebutuhan motor kamu.</p>
         </div>
+    </div>
 
-            <a href="{{ route('kategori.oli') }}"
-            class="category-card">
+    <!-- PEMBUNGKUS GRID KATEGORI -->
+    <div class="category-grid">
+
+        <a href="{{ route('kategori.oli') }}" class="category-card">
             <span>🛢️</span>
             <p>Oli Mesin</p>
-            </a>
-            <a href="#sparepart"
-             class="category-card"
-             data-filter="ban">
-                <span>🛞</span><p>Ban</p>
-            </a>
-            <a href="#sparepart" 
-            class="category-card" 
-            data-filter="aki">
-                <span>🔋</span><p>Aki</p>
-            </a>
-            <a href="#sparepart" 
-            class="category-card" 
-            data-filter="busi">
-                <span>🔩</span><p>Busi</p>
-            </a>
-            <a href="#sparepart" 
-            class="category-card" 
-            data-filter="lampu">
-                <span>💡</span><p>Lampu</p>
-            </a>
-            <a href="#sparepart" 
-            class="category-card"
-            data-filter="aksesori">
-                <span>🪖</span><p>Aksesori</p>
-            </a>
-            <a href="#sparepart" 
-            class="category-card" 
-            data-filter="kampas">
-                <span>⚙️</span><p>Kampas Rem</p>
-            </a>
-            <a href="#sparepart" 
-            class="category-card" 
-            data-filter="shockbreaker">
-                <span>⛓️</span><p>Rantai &amp; Gir</p>
-            </a>
-            <a href="#sparepart" 
-            class="category-card" 
-            data-filter="peralatan">
-                <span>🧰</span><p>Peralatan</p>
-            </a>
-            <a href="#sparepart" 
-            class="category-card" 
-            data-filter="lainnya">
-                <span>•••</span><p>Lainnya</p>
-            </a>
-        </div>
-    </section>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="ban">
+            <span>🛞</span>
+            <p>Ban</p>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="aki">
+            <span>🔋</span>
+            <p>Aki</p>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="busi">
+            <span>🔩</span>
+            <p>Busi</p>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="lampu">
+            <span>💡</span>
+            <p>Lampu</p>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="aksesori">
+            <span>🪖</span>
+            <p>Aksesori</p>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="kampas">
+            <span>⚙️</span>
+            <p>Kampas Rem</p>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="shockbreaker">
+            <span>⛓️</span>
+            <p>Rantai &amp; Gir</p>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="peralatan">
+            <span>🧰</span>
+            <p>Peralatan</p>
+        </a>
+
+        <a href="#sparepart" class="category-card" data-filter="lainnya">
+            <span>•••</span>
+            <p>Lainnya</p>
+        </a>
+
+    </div>
+</section>
+
 
         @auth
     <section class="section" id="profil">

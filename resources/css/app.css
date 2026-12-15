@@ -413,18 +413,23 @@ button {
     font-size: 18px;
 }
 
-/* KATEGORI SPARE PART */
-.category-section {
-    background: var(--gray);
-    border-radius: 22px;
-    margin: 0 5% 40px;
-    padding: 25px;
-}
-
 .category-grid {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 13px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.category-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 15px;
+    padding: 20px 8px;
+    text-align: center;
+    transition: 0.2s;
 }
 
 .category-card {
@@ -1533,3 +1538,9 @@ footer small {
             grid-template-columns: 1fr;
         }
     }
+
+    /* POSISI KATEGORI SPARE PART */
+.category-section {
+    padding: 0 5% 40px;
+    box-sizing: border-box;
+}
