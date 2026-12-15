@@ -60,3 +60,52 @@ Route::get('/admin', function () {
 Route::get('/keranjang', function () {
     return view('keranjang');
 })->name('keranjang');
+
+Route::get('/kategori/oli', function () {
+
+    $products = [
+        [
+            'name' => 'Honda AHM MPX 2',
+            'brand' => 'Honda',
+            'price' => 55000,
+            'stock' => 50,
+            'description' => 'Oli mesin untuk motor Honda matic.',
+            'image' => 'images/oli-1.png',
+        ],
+        [
+            'name' => 'Yamalube 4T',
+            'brand' => 'Yamaha',
+            'price' => 48000,
+            'stock' => 40,
+            'description' => 'Pelumas mesin untuk motor Yamaha.',
+            'image' => 'images/oli-2.png',
+        ],
+        [
+            'name' => 'Shell Advance 4T',
+            'brand' => 'Shell',
+            'price' => 65000,
+            'stock' => 35,
+            'description' => 'Pelumas untuk menjaga performa mesin.',
+            'image' => 'images/oli-3.png',
+        ],
+        [
+            'name' => 'Motul 7100 4T',
+            'brand' => 'Motul',
+            'price' => 95000,
+            'stock' => 25,
+            'description' => 'Pelumas premium untuk performa mesin.',
+            'image' => 'images/oli-4.png',
+        ],
+        [
+            'name' => 'Castrol Power1 4T',
+            'brand' => 'Castrol',
+            'price' => 70000,
+            'stock' => 30,
+            'description' => 'Oli mesin untuk perlindungan dan performa.',
+            'image' => 'images/oli-5.png',
+        ],
+    ];
+
+    return view('kategori.oli', compact('products'));
+
+})->name('kategori.oli');

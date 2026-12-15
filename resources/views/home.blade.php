@@ -285,10 +285,8 @@
             </div>
         </div>
 
-        <div class="category-grid">
-            <a href="#sparepart"
-             class="category-card"
-             data-filter="oli">
+            <a href="{{ route('kategori.oli') }}"
+            class="category-card">
             <span>🛢️</span>
             <p>Oli Mesin</p>
             </a>

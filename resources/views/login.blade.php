@@ -64,7 +64,10 @@
     <main class="main">
 
         <!-- ILUSTRASI KIRI -->
-        <section class="illustration"></section>
+        <section class="illustration">
+        <img src="{{ asset('images/nyonya-ahwei-login-visual.jpg') }}"
+        alt="Nyonya Ahwei">
+        </section>
 
         <!-- FORM LOGIN -->
         <section class="form-area">
