@@ -104,6 +104,46 @@ Route::get('/kategori/oli', function () {
             'description' => 'Oli mesin untuk perlindungan dan performa.',
             'image' => 'images/oli-5.png',
         ],
+        [
+            'name' => 'Repsol Moto 4T',
+            'brand' => 'Repsol',
+            'image' => 'images/oli-6.png',
+            'description' => 'Oli mesin motor dengan teknologi pelumasan untuk menjaga performa mesin.',
+            'price' => 65000,
+            'stock' => 10,
+        ],
+        [
+            'name' => 'Suzuki ECSTAR 4T',
+            'brand' => 'Suzuki',
+            'image' => 'images/oli-7.png',
+            'description' => 'Oli mesin untuk sepeda motor Suzuki dengan perlindungan terhadap keausan.',
+            'price' => 60000,
+            'stock' => 10,
+        ],
+        [
+            'name' => 'Pertamina Enduro 4T',
+            'brand' => 'Pertamina',
+            'image' => 'images/oli-8.png',
+            'description' => 'Oli mesin motor yang membantu menjaga kebersihan dan performa mesin.',
+            'price' => 55000,
+            'stock' => 10,
+        ],
+        [
+            'name' => 'TOP 1 HP',
+            'brand' => 'TOP 1',
+            'image' => 'images/oli-9.png',
+            'description' => 'Oli motor untuk membantu memberikan perlindungan dan pelumasan mesin.',
+            'price' => 58000,
+            'stock' => 10,
+        ],
+        [
+            'name' => 'Liqui Moly 4T',
+            'brand' => 'Liqui Moly',
+            'image' => 'images/oli-10.png',
+            'description' => 'Oli mesin motor dengan formula untuk mendukung kinerja dan perlindungan mesin.',
+            'price' => 85000,
+            'stock' => 10,
+        ],
     ];
 
     return view('kategori.oli', compact('products'));
