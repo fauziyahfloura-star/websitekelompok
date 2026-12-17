@@ -298,7 +298,7 @@
             <p>Ban</p>
         </a>
 
-        <a href="#sparepart" class="category-card" data-filter="aki">
+        <a href="{{ route('kategori.aki') }}" class="category-card">
             <span>🔋</span>
             <p>Aki</p>
         </a>

@@ -202,3 +202,52 @@ Route::get('/kategori/ban', function () {
     return view('kategori.ban', compact('products'));
 
 })->middleware('auth')->name('kategori.ban');
+
+Route::get('/kategori/aki', function () {
+
+    $products = [
+        [
+            'name' => 'GS Astra GTZ5S',
+            'brand' => 'GS Astra',
+            'price' => 275000,
+            'stock' => 15,
+            'description' => 'Aki motor berkualitas dengan daya tahan lama.',
+            'image' => 'images/aki1.png',
+        ],
+        [
+            'name' => 'Yuasa YTZ5S',
+            'brand' => 'Yuasa',
+            'price' => 290000,
+            'stock' => 12,
+            'description' => 'Aki motor dengan performa maksimal.',
+            'image' => 'images/aki2.png',
+        ],
+        [
+            'name' => 'Aspira MF GTZ5S',
+            'brand' => 'Aspira',
+            'price' => 245000,
+            'stock' => 10,
+            'description' => 'Aki motor berkualitas dan praktis.',
+            'image' => 'images/aki3.png',
+        ],
+        [
+            'name' => 'Federal Battery FTZ5S',
+            'brand' => 'Federal',
+            'price' => 260000,
+            'stock' => 18,
+            'description' => 'Aki motor untuk kebutuhan kelistrikan.',
+            'image' => 'images/aki4.png',
+        ],
+        [
+            'name' => 'Bosch S5',
+            'brand' => 'Bosch',
+            'price' => 320000,
+            'stock' => 8,
+            'description' => 'Aki berkualitas dengan performa optimal.',
+            'image' => 'images/aki5.png',
+        ],
+    ];
+
+    return view('kategori.aki', compact('products'));
+
+})->middleware('auth')->name('kategori.aki');
