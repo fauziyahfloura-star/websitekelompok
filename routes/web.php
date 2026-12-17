@@ -251,3 +251,53 @@ Route::get('/kategori/aki', function () {
     return view('kategori.aki', compact('products'));
 
 })->middleware('auth')->name('kategori.aki');
+
+
+Route::get('/kategori/busi', function () {
+
+    $products = [
+        [
+            'name' => 'NGK DPR7EA-9',
+            'brand' => 'NGK',
+            'price' => 65000,
+            'stock' => 20,
+            'description' => 'Busi berkualitas tinggi untuk performa kendaraan maksimal.',
+            'image' => 'images/busi1.png',
+        ],
+        [
+            'name' => 'Denso U27ESR-N',
+            'brand' => 'Denso',
+            'price' => 70000,
+            'stock' => 15,
+            'description' => 'Busi iridium dengan pembakaran lebih sempurna.',
+            'image' => 'images/busi2.png',
+        ],
+        [
+            'name' => 'Bosch FR7DCX+',
+            'brand' => 'Bosch',
+            'price' => 75000,
+            'stock' => 12,
+            'description' => 'Busi premium untuk performa kendaraan optimal.',
+            'image' => 'images/busi3.png',
+        ],
+        [
+            'name' => 'Champion RA6HC',
+            'brand' => 'Champion',
+            'price' => 60000,
+            'stock' => 18,
+            'description' => 'Busi andal dengan daya tahan lama.',
+            'image' => 'images/busi4.png',
+        ],
+        [
+            'name' => 'Yamaha CR7E',
+            'brand' => 'Yamaha',
+            'price' => 68000,
+            'stock' => 14,
+            'description' => 'Busi untuk kebutuhan kendaraan Yamaha.',
+            'image' => 'images/busi5.png',
+        ],
+    ];
+
+    return view('kategori.busi', compact('products'));
+
+})->middleware('auth')->name('kategori.busi');

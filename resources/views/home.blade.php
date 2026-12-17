@@ -303,11 +303,11 @@
             <p>Aki</p>
         </a>
 
-        <a href="#sparepart" class="category-card" data-filter="busi">
-            <span>🔩</span>
+        <a href="{{ route('kategori.busi') }}" class="category-card">
+            <span>🔌</span>
             <p>Busi</p>
         </a>
-
+           
         <a href="#sparepart" class="category-card" data-filter="lampu">
             <span>💡</span>
             <p>Lampu</p>
