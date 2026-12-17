@@ -75,3 +75,14 @@ class AuthController extends Controller
         return redirect('/login');
     }
 }
+
+if (Auth::attempt($credentials)) {
+
+    $request->session()->regenerate();
+
+    if (Auth::user()->role === 'admin') {
+        return redirect('/admin');
+    }
+
+    return redirect()->intended('/');
+}

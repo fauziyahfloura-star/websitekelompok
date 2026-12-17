@@ -149,3 +149,56 @@ Route::get('/kategori/oli', function () {
     return view('kategori.oli', compact('products'));
 
 })->name('kategori.oli');
+
+// ===============================
+// KATEGORI BAN MOTOR
+// ===============================
+
+Route::get('/kategori/ban', function () {
+
+    $products = [
+        [
+            'name' => 'IRC NR91',
+            'brand' => 'IRC',
+            'price' => 185000,
+            'stock' => 15,
+            'description' => 'Ban motor untuk penggunaan sehari-hari dengan desain nyaman.',
+            'image' => 'images/ban1.png',
+        ],
+        [
+            'name' => 'Michelin Pilot Street',
+            'brand' => 'Michelin',
+            'price' => 325000,
+            'stock' => 12,
+            'description' => 'Ban motor dengan daya cengkeram dan stabilitas yang baik.',
+            'image' => 'images/ban2.png',
+        ],
+        [
+            'name' => 'FDR Sport XR Evo',
+            'brand' => 'FDR',
+            'price' => 215000,
+            'stock' => 10,
+            'description' => 'Ban motor dengan desain sporty untuk kebutuhan berkendara.',
+            'image' => 'images/ban3.png',
+        ],
+        [
+            'name' => 'Aspira Premio Sportivo',
+            'brand' => 'Aspira',
+            'price' => 195000,
+            'stock' => 18,
+            'description' => 'Ban motor dengan kenyamanan untuk aktivitas harian.',
+            'image' => 'images/ban4.png',
+        ],
+        [
+            'name' => 'Pirelli Diablo Rosso Sport',
+            'brand' => 'Pirelli',
+            'price' => 450000,
+            'stock' => 8,
+            'description' => 'Ban sporty yang mendukung pengendalian motor.',
+            'image' => 'images/ban5.png',
+        ],
+    ];
+
+    return view('kategori.ban', compact('products'));
+
+})->middleware('auth')->name('kategori.ban');

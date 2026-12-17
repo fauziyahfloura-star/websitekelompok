@@ -293,7 +293,7 @@
             <p>Oli Mesin</p>
         </a>
 
-        <a href="#sparepart" class="category-card" data-filter="ban">
+        <a href="{{ route('kategori.ban') }}" class="category-card">
             <span>🛞</span>
             <p>Ban</p>
         </a>
@@ -477,11 +477,11 @@
                 : 'Produk kategori ini belum tersedia.';
         }
 
-        document.querySelectorAll('.category-card').forEach(button => {
-            button.addEventListener('click', () => {
-                filterProducts(button.dataset.filter);
-            });
-        });
+        document.querySelectorAll('.category-card[data-filter]').forEach(button => {
+    button.addEventListener('click', () => {
+        filterProducts(button.dataset.filter);
+    });
+});
 
         function getCart() {
             return JSON.parse(localStorage.getItem('ahwei_cart') || '[]');
