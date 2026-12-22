@@ -15,21 +15,21 @@
 
 <body>
 
-    <!-- HEADER -->
-    <header class="oil-banner">
+  <!-- HEADER -->
+<header class="page-header">
 
-        <a href="/" class="back-category">
-            ← Kembali ke Beranda
-        </a>
+    <a href="{{ url('/') }}" class="back-link">
+        ← Kembali ke Beranda
+    </a>
 
-        <h1>Kategori Aki</h1>
+    <h1>Kategori Aki</h1>
 
-        <p>
-            Temukan berbagai pilihan aki berkualitas
-            untuk kendaraan Anda.
-        </p>
+    <p>
+        Temukan berbagai pilihan aki berkualitas
+        untuk kendaraan Anda.
+    </p>
 
-    </header>
+</header>
 
 
     <!-- DAFTAR PRODUK -->
