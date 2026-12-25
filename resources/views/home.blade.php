@@ -213,18 +213,7 @@
                 </div>
             </article>
 
-            <article class="product-card" data-category="lampu">
-                <img src="{{ asset('images/lampu.png') }}" alt="Lampu Motor">
-                <div class="product-info">
-                    <h3>Lampu Motor LED</h3>
-                    <p>Penerangan motor</p>
-                    <div class="product-bottom">
-                        <strong>Rp 40.000</strong>
-                        <button class="cart-btn" data-product="Lampu Motor LED">+</button>
-                    </div>
-                </div>
-            </article>
-
+            <!-- PRODUK RANTAI & GIR -->
             <article class="product-card" data-category="rantai">
                 <img src="{{ asset('images/rantai-gear.png') }}" alt="Rantai dan Gir">
                 <div class="product-info">
@@ -236,7 +225,7 @@
                     </div>
                 </div>
             </article>
-        </div>
+            </div>
 
         <p class="product-message" id="productMessage" role="status"></p>
     </section>
@@ -248,14 +237,6 @@
                 <h2>🛒 Keranjang Belanja</h2>
                 <p>Periksa kembali produk pilihanmu.</p>
             </div>
-            <a href="#sparepart" class="continue-shopping">
-                ← Lanjut Belanja
-            </a>
-        </div>
-
-        <div class="cart-container">
-            <div id="cart-items"></div>
-
             <div class="cart-summary">
                 <h3>Ringkasan Belanja</h3>
 
@@ -308,7 +289,7 @@
             <p>Busi</p>
         </a>
            
-        <a href="#sparepart" class="category-card" data-filter="lampu">
+        <a href="{{ route('kategori.lampu') }}" class="category-card">
             <span>💡</span>
             <p>Lampu</p>
         </a>

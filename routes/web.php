@@ -301,3 +301,56 @@ Route::get('/kategori/busi', function () {
     return view('kategori.busi', compact('products'));
 
 })->middleware('auth')->name('kategori.busi');
+
+        // ===============================
+        // KATEGORI LAMPU MOTOR
+        // ===============================
+
+        Route::get('/kategori/lampu', function () {
+
+            $products = [
+                [
+                    'name' => 'Lampu Motor LED',
+                    'brand' => 'LED',
+                    'price' => 40000,
+                    'stock' => 10,
+                    'description' => 'Lampu LED terang dan hemat energi.',
+                    'image' => 'images/lampu1.png',
+                ],
+                [
+                    'name' => 'Lampu LED H4',
+                    'brand' => 'LED H4',
+                    'price' => 55000,
+                    'stock' => 8,
+                    'description' => 'Penerangan putih untuk perjalanan malam.',
+                    'image' => 'images/lampu2.png',
+                ],
+                [
+                    'name' => 'Lampu Projector',
+                    'brand' => 'Projector',
+                    'price' => 85000,
+                    'stock' => 5,
+                    'description' => 'Pencahayaan fokus dan lebih modern.',
+                    'image' => 'images/lampu3.png',
+                ],
+                [
+                    'name' => 'Lampu Halogen',
+                    'brand' => 'Halogen',
+                    'price' => 25000,
+                    'stock' => 12,
+                    'description' => 'Lampu motor dengan cahaya standar.',
+                    'image' => 'images/lampu4.png',
+                ],
+                [
+                    'name' => 'Lampu Belakang LED',
+                    'brand' => 'LED',
+                    'price' => 35000,
+                    'stock' => 7,
+                    'description' => 'Lampu belakang dengan cahaya terang.',
+                    'image' => 'images/lampu5.png',
+                ],
+            ];
+
+            return view('kategori.lampu', compact('products'));
+
+        })->middleware('auth')->name('kategori.lampu');
