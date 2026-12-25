@@ -14,13 +14,19 @@
 
 <body>
 
-    <header class="oil-banner">
-        <a href="/" class="back-category">
+    <header class="page-header">
+
+        <a href="{{ url('/') }}" class="back-link">
             ← Kembali ke Beranda
         </a>
 
         <h1>Kategori Busi</h1>
-        <p>Temukan berbagai pilihan busi berkualitas untuk kendaraan Anda.</p>
+
+        <p>
+            Temukan berbagai pilihan busi berkualitas
+            untuk kendaraan Anda.
+        </p>
+
     </header>
 
     <main class="oil-container">

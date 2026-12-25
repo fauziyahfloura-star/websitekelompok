@@ -10,14 +10,17 @@
 <body>
 
     <!-- HEADER -->
-    <header class="oil-banner">
-        <a href="/" class="back-category">
-            ← Kembali ke Beranda
-        </a>
+<header class="page-header">
 
-        <h1>Oli Mesin</h1>
-        <p>Pilihan oli mesin berkualitas untuk kendaraan Anda.</p>
-    </header>
+    <a href="{{ url('/') }}" class="back-link">
+        ← Kembali ke Beranda
+    </a>
+
+    <h1>Oli Mesin</h1>
+
+    <p>Pilihan oli mesin berkualitas untuk kendaraan Anda.</p>
+
+</header>
 
     <!-- KATALOG PRODUK -->
     <main class="oil-container">
