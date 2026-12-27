@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
 
 :root {
@@ -38,9 +39,10 @@ button {
     font-family: inherit;
 }
 
-/* NAVBAR */
+/* =========================
+   NAVBAR
+========================= */
 
-/* NAVBAR */
 .navbar {
     width: 100%;
     min-height: 75px;
@@ -63,9 +65,10 @@ button {
 }
 
 .brand-logo {
-    width: 55px;
-    height: 55px;
-    object-fit: contain;
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 50%;
     flex-shrink: 0;
 }
 
@@ -133,83 +136,78 @@ button {
     white-space: nowrap;
 }
 
+/* =========================
+   HERO BANNER
+========================= */
 
-.brand-logo {
-    width: 56px;
-    height: 56px;
-    object-fit: cover;
-    border-radius: 50%;
-}
-
-/* HERO */
-
-/* HERO BANNER */
 .hero {
+    position: relative;
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     align-items: center;
-    gap: 15px;
-    padding: 25px 5%;
-    min-height: 350px;
+    gap: 22px;
     width: 100%;
-    overflow: hidden;
+    padding: 35px 5%;
+    min-height: 400px;
     background: linear-gradient(120deg, #FFF7F1, #FCE4DF);
+    overflow: hidden;
 }
 
 .hero-bg {
     display: block;
     width: 100%;
-    height: 315px;
+    height: 400px;
     object-fit: cover;
     object-position: center;
-    border-radius: 12px;
+    border-radius: 15px;
 }
 
 .hero-copy {
     width: 100%;
     min-width: 0;
+    position: relative;
+    z-index: 2;
 }
 
 .hero-label {
-    display: table;
-    padding: 8px 20px;
+    display: inline-block;
+    padding: 9px 22px;
     background: var(--maroon);
     color: white;
     border-radius: 25px;
-    font-size: 13px;
-    margin: 0 auto 16px;
+    font-size: 14px;
+    margin-bottom: 18px;
 }
 
 .hero-copy h1 {
     color: #a30e3e;
-    font-size: clamp(24px, 3vw, 36px);
+    font-size: clamp(28px, 3vw, 46px);
     line-height: 1.15;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
 .hero-copy h2 {
     color: #97133b;
-    font-size: clamp(17px, 1.7vw, 23px);
-    margin-bottom: 8px;
+    font-size: clamp(18px, 1.8vw, 27px);
+    margin-bottom: 12px;
 }
 
 .hero-copy p {
     color: #5e5860;
-    font-size: 14px;
-    line-height: 1.6;
-    margin-bottom: 15px;
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
 }
 
 .hero-copy .btn {
     display: inline-block;
-    padding: 10px 22px;
+    padding: 13px 25px;
     border-radius: 25px;
     background: #a30e3e;
     color: white;
-    font-size: 13px;
+    font-size: 15px;
     font-weight: 700;
 }
-
 
 .hero-workshop {
     position: absolute;
@@ -224,7 +222,10 @@ button {
     display: none;
 }
 
-/* MENU CEPAT */
+/* =========================
+   MENU CEPAT
+========================= */
+
 .quick-menu {
     margin: -25px 5% 35px;
     position: relative;
@@ -269,7 +270,10 @@ button {
     line-height: 1.5;
 }
 
-/* JUDUL BAGIAN */
+/* =========================
+   JUDUL BAGIAN
+========================= */
+
 .section {
     padding: 0 5% 40px;
 }
@@ -310,7 +314,10 @@ button {
     text-decoration: underline;
 }
 
-/* PRODUK */
+/* =========================
+   PRODUK
+========================= */
+
 .product-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -333,7 +340,6 @@ button {
     height: 150px;
     object-fit: contain;
     display: block;
-    width: 100%;
 }
 
 .product-card:hover {
@@ -386,7 +392,10 @@ button {
     font-size: 18px;
 }
 
-/* KATEGORI SPARE PART */
+/* =========================
+   KATEGORI SPARE PART
+========================= */
+
 .category-section {
     background: var(--gray);
     border-radius: 22px;
@@ -426,7 +435,10 @@ button {
     color: #65152F !important;
 }
 
-/* KEUNGGULAN BENGKEL */
+/* =========================
+   KEUNGGULAN BENGKEL
+========================= */
+
 .why-us {
     margin: 0 5% 40px;
     background: var(--dark);
@@ -467,7 +479,10 @@ button {
     line-height: 1.6;
 }
 
-/* FORM BOOKING */
+/* =========================
+   FORM BOOKING
+========================= */
+
 .booking-section {
     margin: 0 5% 40px;
     background: white;
@@ -524,7 +539,10 @@ button {
     font-size: 13px;
 }
 
-/* FOOTER */
+/* =========================
+   FOOTER
+========================= */
+
 footer {
     background: var(--dark);
     color: white;
@@ -552,10 +570,12 @@ footer small {
     line-height: 1.7;
 }
 
-/* RESPONSIVE TABLET */
+/* =========================
+   RESPONSIVE TABLET
+========================= */
 
-/* RESPONSIVE TABLET */
 @media (max-width: 1000px) {
+
     .navbar {
         flex-wrap: wrap;
         justify-content: space-between;
@@ -570,38 +590,34 @@ footer small {
         gap: 8px;
     }
 
-    /* HERO BANNER */
-.hero {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 360px;
-    min-height: 360px;
-    padding: 0 5%;
-    overflow: hidden;
-    background: linear-gradient(120deg, #FFF7F1, #FCE4DF);
-}
+    .hero {
+        grid-template-columns: 1.3fr 1fr;
+        gap: 18px;
+        padding: 25px 4%;
+        min-height: 330px;
+    }
 
-.hero-bg {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 0;
-    z-index: 0;
-}
+    .hero-bg {
+        height: 320px;
+    }
 
-.hero-copy {
-    position: relative;
-    z-index: 2;
-    width: 50%;
-    margin-left: 25%;
-    text-align: center;
-}
+    .hero-copy {
+        width: 100%;
+        margin: 0;
+        text-align: left;
+    }
+
+    .hero-copy h1 {
+        font-size: 30px;
+    }
+
+    .hero-copy h2 {
+        font-size: 19px;
+    }
+
+    .hero-copy p {
+        font-size: 13px;
+    }
 
     .quick-menu {
         grid-template-columns: repeat(3, 1fr);
@@ -620,11 +636,12 @@ footer small {
     }
 }
 
+/* =========================
+   RESPONSIVE HP
+========================= */
 
-/* RESPONSIVE HP */
-
-/* RESPONSIVE HP */
 @media (max-width: 650px) {
+
     .navbar {
         padding: 12px 5%;
         flex-wrap: wrap;
@@ -652,16 +669,49 @@ footer small {
     }
 
     .hero {
+        display: grid;
         grid-template-columns: 1fr;
-        padding: 25px 5%;
+        gap: 18px;
+        padding: 20px 5%;
+        min-height: auto;
     }
 
     .hero-bg {
+        position: relative;
+        width: 100%;
         height: 220px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 12px;
+    }
+
+    .hero-copy {
+        position: relative;
+        width: 100%;
+        margin: 0;
+        text-align: left;
+    }
+
+    .hero-label {
+        font-size: 12px;
+        padding: 8px 17px;
+        margin-bottom: 12px;
     }
 
     .hero-copy h1 {
         font-size: 28px;
+    }
+
+    .hero-copy h2 {
+        font-size: 19px;
+    }
+
+    .hero-copy p {
+        font-size: 14px;
+    }
+
+    .hero-workshop {
+        display: none;
     }
 
     .quick-menu {
@@ -715,15 +765,15 @@ footer small {
     }
 }
 
-/* DARK MODE - PERBAIKAN WARNA TEKS */
+/* =========================
+   DARK MODE
+========================= */
 
-/* Background utama */
 body.dark {
     background-color: #18181b !important;
     color: #f4f4f5 !important;
 }
 
-/* Kategori Spare Part */
 .dark .category-card {
     background: #FFFFFF !important;
 }
@@ -732,7 +782,6 @@ body.dark {
     color: #65152F !important;
 }
 
-/* Menu Cepat */
 .dark .quick-menu {
     background: #FFFFFF !important;
 }
@@ -745,7 +794,6 @@ body.dark {
     color: #666666 !important;
 }
 
-/* Produk */
 .dark .product-card {
     background: #FFFFFF !important;
 }
@@ -758,7 +806,6 @@ body.dark {
     color: #666666 !important;
 }
 
-/* Profil dan Pengaturan */
 .dark .history-card {
     background: #262626;
     color: #FFFFFF;
@@ -773,7 +820,6 @@ body.dark {
     color: #CCCCCC !important;
 }
 
-/* Input */
 .dark input,
 .dark textarea,
 .dark select {
