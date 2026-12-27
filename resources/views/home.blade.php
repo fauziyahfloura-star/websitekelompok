@@ -550,23 +550,23 @@
     const themeSelect = document.getElementById('themeSelect');
     const fontSizeSelect = document.getElementById('fontSizeSelect');
 
-    function applyPreferences() {
-        const savedTheme = localStorage.getItem('ahwei_theme') || 'light';
-        const savedFont = localStorage.getItem('ahwei_font') || 'normal';
+    
+function applyPreferences() {
+    const savedTheme = localStorage.getItem('ahwei_theme') || 'light';
+    const savedFont = localStorage.getItem('ahwei_font') || 'normal';
 
-        if (savedTheme === 'dark') {
-            document.body.style.backgroundColor = '#18181b';
-            document.body.style.color = '#f4f4f5';
-        } else {
-            document.body.style.backgroundColor = '';
-            document.body.style.color = '';
-        }
+    // Aktifkan class Dark Mode
+    document.body.classList.toggle('dark', savedTheme === 'dark');
 
-        document.documentElement.style.fontSize = savedFont === 'large' ? '18px' : '16px';
+    // Atur ukuran teks
+    document.documentElement.style.fontSize =
+        savedFont === 'large' ? '18px' : '16px';
 
-        if (themeSelect) themeSelect.value = savedTheme;
-        if (fontSizeSelect) fontSizeSelect.value = savedFont;
-    }
+    // Sinkronisasi pilihan pengaturan
+    if (themeSelect) themeSelect.value = savedTheme;
+    if (fontSizeSelect) fontSizeSelect.value = savedFont;
+}
+
 
     if (themeSelect) {
         themeSelect.addEventListener('change', (e) => {

@@ -39,15 +39,16 @@ button {
 }
 
 /* NAVBAR */
+
+/* NAVBAR */
 .navbar {
     width: 100%;
-    min-height: 68px;
+    min-height: 75px;
     padding: 8px 4%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 22px;
-    box-sizing: border-box;
+    gap: 20px;
     background: #fffdfb;
     border-bottom: 1px solid #f2e4df;
     position: relative;
@@ -59,25 +60,22 @@ button {
     align-items: center;
     gap: 10px;
     flex-shrink: 0;
-    text-decoration: none;
 }
 
 .brand-logo {
-    width: 58px;
-    height: 58px;
+    width: 55px;
+    height: 55px;
     object-fit: contain;
-    border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .brand h2 {
-    margin: 0;
     color: #97133b;
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
 }
 
 .brand p {
-    margin: 2px 0 0;
     color: #77717a;
     font-size: 11px;
 }
@@ -86,13 +84,11 @@ button {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 23px;
+    gap: 20px;
 }
 
 .nav-menu a {
-    padding: 10px 0;
     color: #68636a;
-    text-decoration: none;
     font-size: 12px;
     font-weight: 600;
     white-space: nowrap;
@@ -100,7 +96,6 @@ button {
 
 .nav-menu a:first-child {
     color: #a30e3e;
-    border-bottom: 2px solid #a30e3e;
 }
 
 .nav-actions {
@@ -114,32 +109,30 @@ button {
 .search-btn {
     display: inline-flex;
     align-items: center;
-    min-width: 225px;
-    padding: 10px 16px;
+    min-width: 0;
+    padding: 10px 14px;
     border: 1px solid #eadfdc;
     border-radius: 25px;
     color: #77717a;
     font-size: 11px;
-    text-decoration: none;
     white-space: nowrap;
 }
 
 .cart-link {
     color: #97133b;
-    text-decoration: none;
     font-size: 20px;
 }
 
 .login-btn {
-    padding: 12px 18px;
+    padding: 11px 17px;
     border-radius: 25px;
     background: #a30e3e;
     color: white;
     font-size: 11px;
     font-weight: 700;
-    text-decoration: none;
     white-space: nowrap;
 }
+
 
 .brand-logo {
     width: 56px;
@@ -149,94 +142,74 @@ button {
 }
 
 /* HERO */
+
+/* HERO BANNER */
 .hero {
-    position: relative;
-    width: 100%;
-    height: 285px;
-    box-sizing: border-box;
-    display: flex;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
     align-items: center;
+    gap: 15px;
+    padding: 25px 5%;
+    min-height: 350px;
+    width: 100%;
     overflow: hidden;
-    padding: 20px 4%;
+    background: linear-gradient(120deg, #FFF7F1, #FCE4DF);
 }
 
 .hero-bg {
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 100%;
-    height: 130%;
+    height: 315px;
     object-fit: cover;
     object-position: center;
-    z-index: 0;
-    background-repeat: no-repeat;
+    border-radius: 12px;
 }
 
 .hero-copy {
-    position: relative;
-    z-index: 3;
-    width: 34%;
-    margin-left: 33%;
-    transform: translateX(0);
-    text-align: center;
-}
-.hero-person {
-    position: absolute;
-    left: 2%;
-    top: 0;
-    width: 18%;
-    height: 100%;
-    z-index: 1;
-}
-
-.hero-note {
-    position: absolute;
-    top: 12%;
-    left: 0;
-    max-width: 130px;
-    color: #97133b;
-    font-size: 14px;
-    font-weight: 700;
-    font-style: italic;
+    width: 100%;
+    min-width: 0;
 }
 
 .hero-label {
-    display: inline-block;
-    padding: 7px 16px;
-    border-radius: 20px;
-    background: #a30e3e;
+    display: table;
+    padding: 8px 20px;
+    background: var(--maroon);
     color: white;
+    border-radius: 25px;
     font-size: 13px;
-    font-weight: 600;
+    margin: 0 auto 16px;
 }
 
 .hero-copy h1 {
-    font-size: 36px;
+    color: #a30e3e;
+    font-size: clamp(24px, 3vw, 36px);
     line-height: 1.15;
+    margin-bottom: 8px;
 }
 
 .hero-copy h2 {
-    margin: 0 0 8px;
     color: #97133b;
-    font-size: clamp(17px, 1.7vw, 25px);
+    font-size: clamp(17px, 1.7vw, 23px);
+    margin-bottom: 8px;
 }
 
 .hero-copy p {
-    margin: 0 0 12px;
     color: #5e5860;
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
+    margin-bottom: 15px;
 }
 
 .hero-copy .btn {
     display: inline-block;
-    padding: 10px 26px;
+    padding: 10px 22px;
     border-radius: 25px;
     background: #a30e3e;
     color: white;
-    text-decoration: none;
     font-size: 13px;
     font-weight: 700;
 }
+
 
 .hero-workshop {
     position: absolute;
@@ -256,7 +229,7 @@ button {
     margin: -25px 5% 35px;
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     background: white;
     padding: 20px 12px;
     border-radius: 18px;
@@ -355,15 +328,13 @@ button {
     min-width: 0;
 }
 
-
 .product-card img {
     width: 100%;
     height: 150px;
     object-fit: contain;
     display: block;
-    margin: 0 auto;
+    width: 100%;
 }
-
 
 .product-card:hover {
     transform: translateY(-5px);
@@ -415,23 +386,18 @@ button {
     font-size: 18px;
 }
 
-.category-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 15px;
-    width: 100%;
-    align-items: stretch;
+/* KATEGORI SPARE PART */
+.category-section {
+    background: var(--gray);
+    border-radius: 22px;
+    margin: 0 5% 40px;
+    padding: 25px;
 }
 
-.category-card {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    background: white;
-    border-radius: 15px;
-    padding: 20px 8px;
-    text-align: center;
-    transition: 0.2s;
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 13px;
 }
 
 .category-card {
@@ -457,6 +423,7 @@ button {
 .category-card p {
     font-size: 12px;
     font-weight: 800;
+    color: #65152F !important;
 }
 
 /* KEUNGGULAN BENGKEL */
@@ -586,19 +553,55 @@ footer small {
 }
 
 /* RESPONSIVE TABLET */
+
+/* RESPONSIVE TABLET */
 @media (max-width: 1000px) {
     .navbar {
-        justify-content: center;
-    }
-
-    .brand {
-        margin-right: auto;
+        flex-wrap: wrap;
+        justify-content: space-between;
     }
 
     .nav-menu {
+        gap: 14px;
         flex-wrap: wrap;
-        justify-content: center;
     }
+
+    .nav-actions {
+        gap: 8px;
+    }
+
+    /* HERO BANNER */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 360px;
+    min-height: 360px;
+    padding: 0 5%;
+    overflow: hidden;
+    background: linear-gradient(120deg, #FFF7F1, #FCE4DF);
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 0;
+    z-index: 0;
+}
+
+.hero-copy {
+    position: relative;
+    z-index: 2;
+    width: 50%;
+    margin-left: 25%;
+    text-align: center;
+}
 
     .quick-menu {
         grid-template-columns: repeat(3, 1fr);
@@ -617,29 +620,48 @@ footer small {
     }
 }
 
+
+/* RESPONSIVE HP */
+
 /* RESPONSIVE HP */
 @media (max-width: 650px) {
     .navbar {
-        padding: 15px 5%;
+        padding: 12px 5%;
+        flex-wrap: wrap;
+    }
+
+    .brand-logo {
+        width: 45px;
+        height: 45px;
     }
 
     .nav-menu {
         width: 100%;
+        order: 3;
         gap: 13px;
-        font-size: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .search-btn {
+        display: none;
     }
 
     .hero {
         grid-template-columns: 1fr;
-        padding: 35px 6%;
+        padding: 25px 5%;
     }
 
-    .hero-visual {
-        min-height: 200px;
+    .hero-bg {
+        height: 220px;
     }
 
-    .hero-visual .motor {
-        font-size: 70px;
+    .hero-copy h1 {
+        font-size: 28px;
     }
 
     .quick-menu {
@@ -693,1195 +715,73 @@ footer small {
     }
 }
 
+/* DARK MODE - PERBAIKAN WARNA TEKS */
 
-/* KERANJANG BELANJA */
-
-.cart-link {
-    position: relative;
-    font-size: 23px;
-    text-decoration: none;
-}
-
-#cart-count {
-    position: absolute;
-    top: -9px;
-    right: -10px;
-    background: #A20D3A;
-    color: white;
-    font-size: 10px;
-    font-weight: bold;
-    min-width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.cart-section {
-    scroll-margin-top: 25px;
-}
-
-.cart-container {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 20px;
-    align-items: start;
-}
-
-#cart-items,
-.cart-summary {
-    background: white;
-    border: 1px solid #eee;
-    border-radius: 16px;
-    padding: 20px;
-}
-
-.cart-item {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid #eee;
-}
-
-.cart-item img {
-    width: 85px;
-    height: 85px;
-    object-fit: contain;
-}
-
-.cart-item-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.cart-item-info h3 {
-    font-size: 15px;
-}
-
-.cart-item-info p {
-    color: #A20D3A;
-    font-weight: 800;
-    margin-top: 5px;
-}
-
-.quantity-control {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.quantity-control button {
-    width: 28px;
-    height: 28px;
-    border: none;
-    border-radius: 50%;
-    background: #FCE8E5;
-    color: #A20D3A;
-    font-weight: bold;
-}
-
-.remove-item {
-    border: none;
-    background: transparent;
-    color: #dc2626;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.cart-summary h3 {
-    color: #65152F;
-    margin-bottom: 18px;
-}
-
-.summary-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 15px;
-    font-size: 14px;
-}
-
-.total-row {
-    border-top: 1px solid #eee;
-    padding-top: 15px;
-    color: #A20D3A;
-    font-size: 16px;
-}
-
-#checkout-btn {
-    width: 100%;
-    padding: 13px;
-    background: #A20D3A;
-    color: white;
-    border: none;
-    border-radius: 25px;
-    font-weight: 800;
-    margin-top: 10px;
-    cursor: pointer;
-}
-
-#checkout-btn:hover {
-    background: #65152F;
-}
-
-.empty-cart {
-    text-align: center;
-    padding: 35px 15px;
-}
-
-.empty-cart span {
-    font-size: 50px;
-}
-
-.empty-cart p {
-    color: #777;
-    margin: 10px 0;
-}
-
-.continue-shopping {
-    color: #A20D3A;
-    font-weight: 800;
-    font-size: 13px;
-}
-
-@media (max-width: 650px) {
-    .cart-container {
-        grid-template-columns: 1fr;
-    }
-
-    .cart-item img {
-        width: 65px;
-        height: 65px;
-    }
-}
-
-
-/* HALAMAN KERANJANG */
-
-.cart-page {
-    padding: 45px 5%;
-    min-height: 65vh;
-}
-
-.cart-page-heading {
-    margin-bottom: 30px;
-}
-
-.cart-page-heading h1 {
-    color: #A20D3A;
-    font-size: 30px;
-    margin: 18px 0 5px;
-}
-
-.cart-page-heading p {
-    color: #777;
-}
-
-.back-link {
-    color: #A20D3A;
-    font-weight: 700;
-}
-
-.cart-layout {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 25px;
-    align-items: start;
-}
-
-.cart-products,
-.cart-summary {
-    background: white;
-    border: 1px solid #eee;
-    border-radius: 18px;
-    padding: 25px;
-}
-
-.cart-products h2,
-.cart-summary h2 {
-    color: #65152F;
-    font-size: 19px;
-    margin-bottom: 20px;
-}
-
-.cart-item {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    padding: 18px 0;
-    border-bottom: 1px solid #eee;
-}
-
-.cart-item img {
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-}
-
-.cart-item-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.cart-item-info h3 {
-    font-size: 15px;
-    color: #65152F;
-}
-
-.cart-item-info p {
-    color: #A20D3A;
-    font-weight: 800;
-    margin-top: 5px;
-}
-
-.quantity-control {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 10px;
-}
-
-.quantity-control button {
-    width: 28px;
-    height: 28px;
-    border: none;
-    border-radius: 50%;
-    background: #FCE8E5;
-    color: #A20D3A;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.remove-item {
-    border: none;
-    background: none;
-    color: #dc2626;
-    cursor: pointer;
-}
-
-.summary-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 18px 0;
-    font-size: 14px;
-}
-
-.cart-summary hr {
-    border: none;
-    border-top: 1px solid #eee;
-}
-
-.summary-row.total {
-    color: #A20D3A;
-    font-size: 16px;
-}
-
-#checkout-btn {
-    width: 100%;
-    padding: 14px;
-    background: #A20D3A;
-    color: white;
-    border: none;
-    border-radius: 25px;
-    font-weight: 800;
-    cursor: pointer;
-}
-
-#checkout-btn:hover {
-    background: #65152F;
-}
-
-.cart-note {
-    font-size: 11px;
-    color: #888;
-    margin-top: 12px;
-    text-align: center;
-}
-
-.empty-cart {
-    text-align: center;
-    padding: 45px 15px;
-}
-
-.empty-cart div {
-    font-size: 55px;
-}
-
-.empty-cart h3 {
-    margin: 12px 0;
-    color: #65152F;
-}
-
-.empty-cart p {
-    color: #888;
-    margin-bottom: 18px;
-}
-
-.empty-cart a {
-    color: #A20D3A;
-    font-weight: 800;
-}
-
-@media (max-width: 800px) {
-    .cart-layout {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 500px) {
-    .cart-page-heading h1 {
-        font-size: 23px;
-    }
-
-    .cart-item {
-        gap: 10px;
-    }
-
-    .cart-item img {
-        width: 65px;
-        height: 65px;
-    }
-}
-
-/* POPUP KERANJANG */
-
-.cart-toast {
-    position: fixed;
-    top: 25px;
-    right: 25px;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 340px;
-    max-width: calc(100% - 30px);
-    padding: 16px;
-    background: #fff;
-    border-left: 5px solid #A20D3A;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px rgba(0,0,0,.15);
-
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(30px);
-    transition: .3s ease;
-}
-
-.cart-toast.show {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(0);
-}
-
-.toast-icon {
-    width: 35px;
-    height: 35px;
-    background: #e7f5ea;
-    color: #218548;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-.toast-content {
-    flex: 1;
-}
-
-.toast-content strong {
-    color: #65152F;
-    font-size: 14px;
-}
-
-.toast-content p {
-    color: #777;
-    font-size: 12px;
-    margin-top: 4px;
-}
-
-.cart-toast button {
-    border: none;
-    background: none;
-    color: #888;
-    font-size: 22px;
-    cursor: pointer;
-}
-
-.login-page {
-    background: #fff8f3;
-    color: #4b2630;
-}
-
-.main {
-    min-height: calc(100vh - 80px);
-    display: grid;
-    grid-template-columns: 60% 40%;
-    background: #fff0ed;
-    overflow: hidden;
-}
-
-.illustration {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 650px;
-    background-color: #fff0ed;
-    overflow: hidden;
-}
-
-.illustration img {
-    width: 100%;
-    height: 100%;
-    min-height: 650px;
-    object-fit: contain;
-    object-position: center;
-}
-
-.form-area {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 30px;
-    background: #fff8f3;
-}
-
-.login-card {
-    width: 100%;
-    max-width: 500px;
-    background: white;
-    padding: 30px 35px;
-    border-radius: 20px;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-}
-
-.back {
-    text-decoration: none;
-    color: #8e203b;
-    font-size: 13px;
-    font-weight: 700;
-    display: inline-block;
-    margin-bottom: 12px;
-}
-
-.form-heading {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-    margin-bottom: 16px;
-}
-
-.user-icon {
-    width: 70px;
-    height: 70px;
-    background: #fbe3e4;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 35px;
-    color: #a20f46;
-}
-
-.form-heading h1 {
-    color: #8e203b;
-    font-size: 32px;
-    font-weight: 800;
-}
-
-.form-heading p {
-    color: #777;
-    font-size: 14px;
+/* Background utama */
+body.dark {
+    background-color: #18181b !important;
+    color: #f4f4f5 !important;
 }
 
-.input-group {
-    position: relative;
-    margin-bottom: 12px;
+/* Kategori Spare Part */
+.dark .category-card {
+    background: #FFFFFF !important;
 }
 
-.input-group input {
-    width: 100%;
-    padding: 12px 16px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    outline: none;
-    font-size: 13px;
+.dark .category-card p {
+    color: #65152F !important;
 }
 
-.input-group input:focus {
-    border-color: #a20f46;
+/* Menu Cepat */
+.dark .quick-menu {
+    background: #FFFFFF !important;
 }
 
-.btn-login {
-    width: 100%;
-    padding: 12px;
-    background: #a20f46;
-    border: none;
-    border-radius: 30px;
-    color: white;
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    margin-top: 2px;
+.dark .quick-item h3 {
+    color: #65152F !important;
 }
 
-.btn-login:hover {
-    background: #801033;
+.dark .quick-item p {
+    color: #666666 !important;
 }
-
-.separator {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 14px 0;
-    color: #999;
-    font-size: 13px;
-}
-
-.separator::before,
-.separator::after {
-    content: "";
-    height: 1px;
-    background: #ddd;
-    flex: 1;
-}
-
-.switch {
-    text-align: center;
-    font-size: 13px;
-    color: #666;
-}
-
-.switch a {
-    color: #a20f46;
-    text-decoration: none;
-    font-weight: 800;
-}
-
-/* RESPONSIVE LOGIN */
-@media(max-width: 900px) {
-    .main {
-        min-height: calc(100vh - 70px);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        padding: 30px 15px;
-    }
-
-    .illustration {
-        display: none;
-    }
-
-    .form-area {
-        width: 100%;
-        max-width: 500px;
-        padding: 15px;
-    }
-
-    .login-card {
-        padding: 25px;
-    }
-}
-
-@media(max-width: 500px) {
-    .form-heading h1 {
-        font-size: 25px;
-    }
-
-    .login-card {
-        padding: 20px;
-    }
-}
-
-
-    /* =================================
-    HALAMAN KATALOG OLI MESIN
-    ================================= */
-
-    .oil-banner {
-        margin: 20px 0 30px;
-        padding: 30px 4%;
-        min-height: 190px;
-        background: linear-gradient(110deg, #fde5e9, #fff0ed);
-        border-radius: 20px;
-    }
-
-    .back-category {
-        display: inline-block;
-        background: white;
-        color: #97133b;
-        text-decoration: none;
-        padding: 9px 17px;
-        border-radius: 30px;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    .oil-banner h1 {
-        color: #97133b;
-        font-size: 42px;
-        margin: 15px 0 5px;
-    }
-
-    .oil-banner p {
-        color: #77717a;
-        font-size: 15px;
-    }
-
-    .oil-container {
-        padding: 0 4% 45px;
-    }
-
-    .oil-heading {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        margin-bottom: 22px;
-    }
-
-    .oil-heading h2 {
-        color: #97133b;
-        font-size: 24px;
-        margin-bottom: 5px;
-    }
-
-    .oil-heading p {
-        color: #77717a;
-        font-size: 13px;
-    }
-
-    .oil-heading > span {
-        background: #fde5e9;
-        color: #97133b;
-        padding: 9px 17px;
-        border-radius: 25px;
-        font-size: 13px;
-        font-weight: 700;
-    }
-
-    /* GRID PRODUK */
-
-    .oil-grid {
-        display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .oil-card {
-        background: white;
-        border: 1px solid #f0e5e8;
-        border-radius: 18px;
-        padding: 14px;
-        transition: 0.2s;
-        min-width: 0;
-    }
-
-    .oil-card:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 22px #97133b12;
-    }
-
-    .oil-image {
-        height: 175px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        background: #fffdfd;
-        border-radius: 12px;
-        margin-bottom: 12px;
-    }
-
-    .oil-image img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-    }
-
-    .oil-placeholder {
-        width: 75px;
-        height: 125px;
-        border-radius: 12px 12px 18px 18px;
-        background: linear-gradient(145deg, #fce4e9, #f5b7c7);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
-        gap: 7px;
-        color: #97133b;
-        box-shadow: inset 0 0 0 2px #ffffff80;
-    }
-
-    .oil-placeholder span {
-        font-size: 35px;
-    }
-
-    .oil-placeholder small {
-        font-size: 10px;
-        font-weight: 800;
-        text-align: center;
-    }
-
-    .oil-info h3 {
-        font-size: 14px;
-        color: #52182f;
-        margin-bottom: 7px;
-        min-height: 34px;
-    }
-
-    .oil-info p {
-        font-size: 11px;
-        color: #77717a;
-        line-height: 1.5;
-        min-height: 34px;
-    }
-
-    .oil-price {
-        display: block;
-        color: #a30e3e;
-        font-size: 19px;
-        margin: 12px 0;
-    }
-
-    .oil-stock {
-        color: #555f55;
-        font-size: 12px;
-        margin-bottom: 14px;
-    }
-
-    .oil-stock span {
-        color: #59b86a;
-    }
-
-    .oil-cart-btn {
-        width: 100%;
-        border: none;
-        background: #a30e3e;
-        color: white;
-        border-radius: 25px;
-        padding: 11px 5px;
-        font-size: 11px;
-        font-weight: 700;
-        cursor: pointer;
-    }
-
-    .oil-cart-btn:hover {
-        background: #7e1034;
-    }
-
-    .empty-product {
-        text-align: center;
-        color: #77717a;
-        padding: 30px;
-    }
-
-    .oil-footer {
-        text-align: center;
-        padding: 30px 15px;
-        background: #fde5e9;
-        color: #97133b;
-    }
-
-    .oil-footer p {
-        margin: 7px 0;
-        font-size: 13px;
-    }
-
-    .oil-footer small {
-        font-size: 11px;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 1100px) {
-        .oil-grid {
-            grid-template-columns: repeat(3, 1fr);
-        }
-    }
-
-    @media (max-width: 700px) {
-        .oil-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-        }
-
-        .oil-banner h1 {
-            font-size: 32px;
-        }
-
-        .oil-image {
-            height: 135px;
-        }
-
-        .oil-info h3 {
-            font-size: 12px;
-        }
-
-        .oil-price {
-            font-size: 16px;
-        }
-
-        .oil-container {
-            padding-left: 4%;
-            padding-right: 4%;
-        }
-
-        .nav-menu {
-            display: none;
-        }
-    }
-
-    @media (max-width: 380px) {
-        .oil-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-
-    /* POSISI KATEGORI SPARE PART */
-.category-section {
-    padding: 0 5% 40px;
-    box-sizing: border-box;
-}
-
-/* =================================
-   HALAMAN KATEGORI BAN
-   STYLE DISAMAKAN DENGAN OLI MESIN
-   ================================= */
-
-.page-header {
-    margin: 20px 0 30px;
-    padding: 30px 4%;
-    min-height: 190px;
-    background: linear-gradient(110deg, #fde5e9, #fff0ed);
-    border-radius: 20px;
-}
-
-.page-header .back-link {
-    display: inline-block;
-    background-color: #ffffff;
-    color: #97133b !important;
-    text-decoration: none;
-    padding: 9px 17px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: normal;
-    margin-bottom: 0;
-}
-
-.page-header .back-link:hover {
-    background-color: #fce5e9;
-    color: #97133b !important;
-}
-
-.page-header .back-link:hover {
-    text-decoration: none;
-}
-
-.page-header h1 {
-    color: #97133b;
-    font-size: 42px;
-    margin: 15px 0 5px;
-}
-
-.page-header p {
-    color: #77717a;
-    font-size: 15px;
-}
-
-
-/* =================================
-   CONTAINER
-   ================================= */
-
-.oil-container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 40px auto;
-}
-
-
-/* =================================
-   GRID PRODUK
-   ================================= */
-
-.oil-grid {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 16px;
-
-    /* Membuat semua card dalam satu baris
-       mempunyai tinggi yang sama */
-    align-items: stretch;
-}
-
-
-/* =================================
-   CARD PRODUK
-   ================================= */
-
-.oil-card {
-    background: white;
-    border: 1px solid #f0e5e8;
-    border-radius: 18px;
-    padding: 14px;
-    transition: 0.2s;
-    min-width: 0;
-    overflow: hidden;
-
-    /* PENTING AGAR TOMBOL BISA DI BAWAH */
-    display: flex;
-    flex-direction: column;
-}
-
-.oil-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 22px #97133b12;
-}
-
-
-/* =================================
-   GAMBAR
-   ================================= */
-
-.oil-image {
-    height: 175px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #fffdfd;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    flex-shrink: 0;
-}
-
-.oil-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-}
-
-
-/* =================================
-   INFO PRODUK
-   ================================= */
-
-.oil-info {
-    padding: 0;
-
-    /* PENTING */
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-}
-
-.oil-info h3 {
-    font-size: 14px;
-    color: #52182f;
-    margin-top: 0;
-    margin-bottom: 7px;
-    min-height: 34px;
-}
-
-.oil-info p {
-    font-size: 11px;
-    color: #77717a;
-    line-height: 1.5;
-    min-height: 34px;
-}
-
-
-/* =================================
-   BRAND
-   ================================= */
-
-.brand {
-    font-size: 11px;
-    color: #77717a;
-    margin: 5px 0;
-}
-
-
-/* =================================
-   HARGA
-   ================================= */
-
-.oil-price {
-    display: block;
-    color: #a30e3e;
-    font-size: 19px;
-    font-weight: 800;
-    margin: 12px 0;
-}
-
-
-/* =================================
-   STOCK
-   ================================= */
-
-.stock {
-    color: #555f55;
-    font-size: 12px;
-    margin-bottom: 14px;
-}
-
-
-/* =================================
-   DESKRIPSI
-   ================================= */
-
-.description {
-    font-size: 11px;
-    color: #77717a;
-    line-height: 1.5;
-}
-
-
-/* =================================
-   TOMBOL KERANJANG
-   ================================= */
-
-.oil-cart-btn {
-    width: 100%;
-    border: none;
-    background: #a30e3e;
-    color: white;
-    border-radius: 25px;
-    padding: 11px 5px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    text-align: center;
-    text-decoration: none;
-    display: block;
-
-    box-sizing: border-box;
-
-    /* INI YANG MEMBUAT SEMUA TOMBOL SEJAJAR */
-    margin-top: auto;
-}
-
-.oil-cart-btn:hover {
-    background: #7e1034;
-}
-
-
-/* =================================
-   PRODUK KOSONG
-   ================================= */
-
-.empty-product {
-    text-align: center;
-    color: #77717a;
-    padding: 30px;
-}
-
-
-/* =================================
-   RESPONSIVE
-   ================================= */
-
-@media (max-width: 1100px) {
-    .oil-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 700px) {
-    .oil-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .page-header h1 {
-        font-size: 32px;
-    }
-
-    .oil-image {
-        height: 135px;
-    }
-
-    .oil-info h3 {
-        font-size: 12px;
-    }
-
-    .oil-price {
-        font-size: 16px;
-    }
-
-    .oil-container {
-        padding-left: 4%;
-        padding-right: 4%;
-    }
-
-    .nav-menu {
-        display: none;
-    }
-}
-
-@media (max-width: 380px) {
-    .oil-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
 
-/* HEADER HALAMAN BAN */
-.page-header {
-    margin: 20px 0 30px;
-    padding: 30px 4%;
-    min-height: 190px;
-    background: linear-gradient(110deg, #fde5e9, #fff0ed);
-    border-radius: 20px;
+/* Produk */
+.dark .product-card {
+    background: #FFFFFF !important;
 }
 
-.page-header .back-link {
-    display: inline-block;
-    background: #ffffff;
-    color: #97133b;
-    padding: 9px 17px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
+.dark .product-card h3 {
+    color: #65152F !important;
 }
 
-.page-header h1 {
-    color: #97133b;
-    font-size: 42px;
-    margin: 15px 0 5px;
+.dark .product-card p {
+    color: #666666 !important;
 }
 
-.page-header p {
-    color: #77717a;
-    font-size: 15px;
+/* Profil dan Pengaturan */
+.dark .history-card {
+    background: #262626;
+    color: #FFFFFF;
 }
 
-/* BAGIAN PRODUK BAN */
-.oil-heading h2 {
-    color: #97133b;
+.dark .history-card h3,
+.dark .history-card label {
+    color: #FFFFFF !important;
 }
 
-.oil-heading > span {
-    background: #fde5e9;
-    color: #97133b;
+.dark .history-card p {
+    color: #CCCCCC !important;
 }
 
-/* TOMBOL KEMBALI KATEGORI OLI */
-.oil-banner .back-category {
-    display: inline-block;
-    background: white;
-    color: #97133b;
-    text-decoration: none;
-    padding: 9px 17px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
+/* Input */
+.dark input,
+.dark textarea,
+.dark select {
+    background: #262626 !important;
+    color: #FFFFFF !important;
 }
 
-.oil-banner .back-category:hover {
-    background: #fce5e9;
+.dark input::placeholder,
+.dark textarea::placeholder {
+    color: #AAAAAA !important;
 }
