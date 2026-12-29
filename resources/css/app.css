@@ -136,37 +136,44 @@ button {
     white-space: nowrap;
 }
 
+
 /* =========================
    HERO BANNER
 ========================= */
 
 .hero {
     position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    display: flex;
     align-items: center;
-    gap: 22px;
+    justify-content: center;
     width: 100%;
-    padding: 35px 5%;
-    min-height: 400px;
-    background: linear-gradient(120deg, #FFF7F1, #FCE4DF);
+    height: 360px;
+    min-height: 360px;
+    padding: 25px 5%;
+    margin: 0;
     overflow: hidden;
+    background: linear-gradient(120deg, #FFF7F1, #FCE4DF);
 }
 
 .hero-bg {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: 400px;
+    height: 100%;
     object-fit: cover;
     object-position: center;
-    border-radius: 15px;
+    z-index: 0;
+    border-radius: 0;
 }
 
 .hero-copy {
-    width: 100%;
-    min-width: 0;
     position: relative;
     z-index: 2;
+    width: 55%;
+    max-width: 650px;
+    margin-left: 15%;
+    padding: 15px;
+    text-align: center;
 }
 
 .hero-label {
@@ -176,31 +183,35 @@ button {
     color: white;
     border-radius: 25px;
     font-size: 14px;
-    margin-bottom: 18px;
+    margin-bottom: 8px;
 }
 
 .hero-copy h1 {
-    color: #a30e3e;
-    font-size: clamp(28px, 3vw, 46px);
-    line-height: 1.15;
-    margin-bottom: 12px;
+    color: #65152F;
+    font-size: 44px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 8px;
 }
 
 .hero-copy h2 {
     color: #97133b;
-    font-size: clamp(18px, 1.8vw, 27px);
+    font-size: 27px;
+    font-weight: 700;
     margin-bottom: 12px;
 }
 
 .hero-copy p {
     color: #5e5860;
-    font-size: 16px;
-    line-height: 1.7;
-    margin-bottom: 20px;
+    font-size: 17px;
+    line-height: 1.6;
+    margin-bottom: 16px;
 }
 
 .hero-copy .btn {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     padding: 13px 25px;
     border-radius: 25px;
     background: #a30e3e;
@@ -570,6 +581,7 @@ footer small {
     line-height: 1.7;
 }
 
+
 /* =========================
    RESPONSIVE TABLET
 ========================= */
@@ -591,32 +603,38 @@ footer small {
     }
 
     .hero {
-        grid-template-columns: 1.3fr 1fr;
-        gap: 18px;
-        padding: 25px 4%;
-        min-height: 330px;
+        display: flex;
+        height: 340px;
+        min-height: 340px;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 4%;
     }
 
     .hero-bg {
-        height: 320px;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
     }
 
     .hero-copy {
-        width: 100%;
-        margin: 0;
-        text-align: left;
+        width: 65%;
+        margin-left: 15%;
+        text-align: center;
     }
 
     .hero-copy h1 {
-        font-size: 30px;
+        font-size: 36px;
     }
 
     .hero-copy h2 {
-        font-size: 19px;
+        font-size: 23px;
     }
 
     .hero-copy p {
-        font-size: 13px;
+        font-size: 15px;
     }
 
     .quick-menu {
@@ -635,6 +653,7 @@ footer small {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+
 
 /* =========================
    RESPONSIVE HP
@@ -669,33 +688,31 @@ footer small {
     }
 
     .hero {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 18px;
+        display: flex;
+        flex-direction: column;
+        height: 420px;
+        min-height: 420px;
+        justify-content: center;
         padding: 20px 5%;
-        min-height: auto;
     }
 
     .hero-bg {
-        position: relative;
+        position: absolute;
         width: 100%;
-        height: 220px;
+        height: 100%;
         object-fit: cover;
-        object-position: center;
-        border-radius: 12px;
+        object-position: 35% center;
     }
 
     .hero-copy {
         position: relative;
         width: 100%;
+        max-width: 100%;
         margin: 0;
-        text-align: left;
-    }
-
-    .hero-label {
-        font-size: 12px;
-        padding: 8px 17px;
-        margin-bottom: 12px;
+        padding: 15px;
+        text-align: center;
+        background: rgba(255, 249, 245, 0.85);
+        border-radius: 15px;
     }
 
     .hero-copy h1 {
@@ -830,4 +847,192 @@ body.dark {
 .dark input::placeholder,
 .dark textarea::placeholder {
     color: #AAAAAA !important;
+}
+
+
+/* =================================
+   HALAMAN LOGIN
+================================= */
+
+body.login-page {
+    min-height: 100vh;
+    background: #FFF9F5;
+    overflow-x: hidden;
+}
+
+/* Area utama login */
+body.login-page .main {
+    width: 100%;
+    min-height: calc(100vh - 80px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0;
+    padding: 35px 6%;
+    box-sizing: border-box;
+}
+
+/* Ilustrasi sebelah kiri */
+body.login-page .illustration {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+body.login-page .illustration img {
+    display: block;
+    width: 100%;
+    height: 480px;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Area form sebelah kanan */
+body.login-page .form-area {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* Kartu login */
+body.login-page .login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: #FFFFFF;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(101, 21, 47, 0.10);
+    box-sizing: border-box;
+}
+
+/* Tombol kembali */
+body.login-page .back {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: #65152F;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Judul form */
+body.login-page .form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 28px;
+}
+
+body.login-page .user-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FCE8E5;
+    color: #A20D3A;
+    border-radius: 50%;
+    font-size: 25px;
+}
+
+body.login-page .form-heading h1 {
+    margin: 0 0 5px;
+    color: #65152F;
+    font-size: 28px;
+}
+
+body.login-page .form-heading p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+/* Input */
+body.login-page .input-group {
+    width: 100%;
+    margin-bottom: 17px;
+}
+
+body.login-page .input-group input {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid #E5D5D8;
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+body.login-page .input-group input:focus {
+    border-color: #A20D3A;
+    box-shadow: 0 0 0 3px rgba(162, 13, 58, 0.08);
+}
+
+/* Tombol login */
+body.login-page .btn-login {
+    width: 100%;
+    height: 48px;
+    border: none;
+    border-radius: 9px;
+    background: #A20D3A;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+body.login-page .btn-login:hover {
+    background: #65152F;
+}
+
+/* Pemisah dan daftar */
+body.login-page .separator {
+    margin: 22px 0;
+    text-align: center;
+    color: #999;
+}
+
+body.login-page .switch {
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+body.login-page .switch a {
+    color: #A20D3A;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* Responsive tablet dan HP */
+@media (max-width: 768px) {
+    body.login-page .main {
+        grid-template-columns: 1fr;
+        padding: 25px 5%;
+    }
+
+    body.login-page .illustration {
+        min-height: auto;
+    }
+
+    body.login-page .illustration img {
+        height: auto;
+        max-height: 300px;
+    }
+
+    body.login-page .form-area {
+        padding: 20px 0;
+    }
+
+    body.login-page .login-card {
+        max-width: 480px;
+    }
 }
