@@ -9,7 +9,7 @@
 </head>
 <body>
 
-    <!-- HEADER -->
+    <!-- HEADER --
 <header class="page-header">
 
     <a href="{{ url('/') }}" class="back-link">

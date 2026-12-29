@@ -354,3 +354,109 @@ Route::get('/kategori/busi', function () {
             return view('kategori.lampu', compact('products'));
 
         })->middleware('auth')->name('kategori.lampu');
+
+        // ===============================
+        // KATEGORI SHOCKBREAKER MOTOR
+        // ===============================
+
+        Route::get('/kategori/shockbreaker', function () {
+
+            $products = [
+                [
+                    'name' => 'Shockbreaker Honda Beat',
+                    'brand' => 'Honda',
+                    'price' => 125000,
+                    'stock' => 15,
+                    'description' => 'Shockbreaker untuk Honda Beat dengan kenyamanan dan kestabilan berkendara.',
+                    'image' => 'images/shockbreaker.png',
+                ],
+                [
+                    'name' => 'Shockbreaker Yamaha Mio',
+                    'brand' => 'Yamaha',
+                    'price' => 135000,
+                    'stock' => 12,
+                    'description' => 'Shockbreaker untuk Yamaha Mio dengan kualitas yang baik.',
+                    'image' => 'images/shockbreaker2.png',
+                ],
+                [
+                    'name' => 'Shockbreaker Honda Vario',
+                    'brand' => 'Honda',
+                    'price' => 145000,
+                    'stock' => 10,
+                    'description' => 'Shockbreaker untuk Honda Vario untuk mendukung kenyamanan perjalanan.',
+                    'image' => 'images/shockbreaker3.png',
+                ],
+                [
+                    'name' => 'Shockbreaker Yamaha NMAX',
+                    'brand' => 'Yamaha',
+                    'price' => 250000,
+                    'stock' => 8,
+                    'description' => 'Shockbreaker untuk Yamaha NMAX dengan desain kokoh.',
+                    'image' => 'images/shockbreaker4.png',
+                ],
+                [
+                    'name' => 'Shockbreaker Universal',
+                    'brand' => 'Universal',
+                    'price' => 175000,
+                    'stock' => 10,
+                    'description' => 'Shockbreaker universal untuk beberapa jenis motor.',
+                    'image' => 'images/shockbreaker5.png',
+                ],
+            ];
+
+            return view('kategori.shockbreaker', compact('products'));
+
+        })->middleware('auth')->name('kategori.shockbreaker');
+
+        // ===============================
+        // KATEGORI KAMPAS REM MOTOR
+        // ===============================
+
+        Route::get('/kategori/kampasrem', function () {
+
+            $products = [
+                [
+                    'name' => 'Kampas Rem Cakram',
+                    'brand' => 'Honda Vario',
+                    'price' => 55000,
+                    'stock' => 20,
+                    'description' => 'Kampas rem cakram untuk pengereman yang optimal dan responsif.',
+                    'image' => 'images/kampas-rem.png',
+                ],
+                [
+                    'name' => 'Kampas Rem Tromol',
+                    'brand' => 'Yamaha',
+                    'price' => 35000,
+                    'stock' => 18,
+                    'description' => 'Kampas rem tromol dengan bentuk sepatu rem melengkung.',
+                    'image' => 'images/kampasrem2.png',
+                ],
+                [
+                    'name' => 'Kampas Rem Ceramic',
+                    'brand' => 'Universal',
+                    'price' => 65000,
+                    'stock' => 12,
+                    'description' => 'Kampas rem berbahan ceramic untuk pengereman yang nyaman.',
+                    'image' => 'images/kampasrem3.png',
+                ],
+                [
+                    'name' => 'Kampas Rem Semi Metallic',
+                    'brand' => 'Universal',
+                    'price' => 55000,
+                    'stock' => 15,
+                    'description' => 'Kampas rem dengan campuran material logam dan bahan gesek.',
+                    'image' => 'images/kampasrem4.png',
+                ],
+                [
+                    'name' => 'Kampas Rem Universal',
+                    'brand' => 'Universal',
+                    'price' => 40000,
+                    'stock' => 10,
+                    'description' => 'Kampas rem untuk berbagai tipe motor sesuai ukuran dan kecocokan.',
+                    'image' => 'images/kampasrem5.png',
+                ],
+            ];
+
+            return view('kategori.kampasrem', compact('products'));
+
+        })->middleware('auth')->name('kategori.kampasrem');

@@ -9,25 +9,26 @@
     <title>Kategori Lampu - Bengkel Nyonya Ahwei</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    <link rel="stylesheet" href="{{ asset('css/aki.css') }}">
+    
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- HEADER KATEGORI -->
     <header class="oil-banner">
 
         <a href="/" class="back-category">
             ← Kembali ke Beranda
         </a>
 
-        <h1>Kategori Lampu Motor</h1>
+        <div class="oil-banner-content">
+            <h1>Kategori Lampu Motor</h1>
 
-        <p>
-            Temukan berbagai pilihan lampu berkualitas
-            untuk penerangan kendaraan Anda.
-        </p>
+            <p>
+                Temukan berbagai pilihan lampu berkualitas
+                untuk penerangan kendaraan Anda.
+            </p>
+        </div>
 
     </header>
 
@@ -47,31 +48,28 @@
         </div>
 
 
+        <!-- GRID PRODUK -->
         <div class="oil-grid">
 
             @forelse ($products as $product)
 
                 <div class="oil-card">
 
-                    <!-- GAMBAR PRODUK -->
+                    <!-- GAMBAR -->
                     <div class="oil-image">
-
                         <img
                             src="{{ asset($product['image']) }}"
                             alt="{{ $product['name'] }}"
                         >
-
                     </div>
 
 
-                    <!-- INFORMASI PRODUK -->
+                    <!-- INFORMASI -->
                     <div class="oil-info">
 
                         <h3>{{ $product['name'] }}</h3>
 
-                        <p>
-                            {{ $product['description'] }}
-                        </p>
+                        <p>{{ $product['description'] }}</p>
 
                         <strong class="oil-price">
                             Rp {{ number_format($product['price'], 0, ',', '.') }}
@@ -82,10 +80,15 @@
                             <span>{{ $product['stock'] }} tersedia</span>
                         </div>
 
+                        <!-- TOMBOL PILIH PRODUK -->
                         <button
                             type="button"
                             class="oil-cart-btn"
-                            onclick="alert('Kamu memilih {{ $product['name'] }}')"
+                            onclick="addToCart(
+                                '{{ addslashes($product['name']) }}',
+                                {{ $product['price'] }},
+                                '{{ asset($product['image']) }}'
+                            )"
                         >
                             + Pilih Produk
                         </button>
@@ -119,6 +122,7 @@
         </small>
 
     </footer>
+
 
 </body>
 </html>

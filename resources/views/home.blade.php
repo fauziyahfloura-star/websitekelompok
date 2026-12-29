@@ -68,7 +68,7 @@
 
     <!-- MENU LAYANAN -->
     <section class="quick-menu" id="layanan">
-        <a href="#footer" class="quick-item">
+        <a href="#kategori" class="quick-item">
             <span class="quick-icon">🔧</span>
             <div>
             <h3>Booking Servis</h3>
@@ -230,32 +230,77 @@
         <p class="product-message" id="productMessage" role="status"></p>
     </section>
 
-    <!-- HALAMAN KERANJANG -->
-    <section class="section cart-section" id="keranjang">
-        <div class="section-heading">
-            <div>
-                <h2>🛒 Keranjang Belanja</h2>
-                <p>Periksa kembali produk pilihanmu.</p>
-            </div>
-            <div class="cart-summary">
-                <h3>Ringkasan Belanja</h3>
+    
+<!-- HALAMAN KERANJANG -->
+<section class="section cart-section" id="keranjang">
 
-                <div class="summary-row">
-                    <span>Total Produk</span>
-                    <strong id="cart-total-items">0</strong>
-                </div>
-
-                <div class="summary-row total-row">
-                    <span>Total Harga</span>
-                    <strong id="cart-total-price">Rp 0</strong>
-                </div>
-
-                <button type="button" id="checkout-btn">
-                    Checkout →
-                </button>
-            </div>
+    <div class="cart-section-heading">
+        <div>
+            <span class="cart-label">BELANJA KEBUTUHAN MOTOR</span>
+            <h2>🛒 Keranjang Belanja</h2>
+            <p>Periksa kembali produk pilihanmu sebelum checkout.</p>
         </div>
-    </section>
+    </div>
+
+    <div class="home-cart-layout">
+
+        <!-- DAFTAR PRODUK -->
+        <div class="home-cart-products">
+
+            <div class="home-cart-title">
+                <h3>Produk Pilihanmu</h3>
+                <span id="cart-total-items">0 barang</span>
+            </div>
+
+            <div id="home-cart-items">
+                <div class="home-cart-empty">
+                    <div>🛒</div>
+                    <h3>Keranjang masih kosong</h3>
+                    <p>Yuk, pilih spare part yang kamu butuhkan!</p>
+                    <a href="#sparepart">Mulai Belanja →</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- RINGKASAN BELANJA -->
+        <div class="cart-summary">
+
+            <div class="summary-heading">
+                <span>📋</span>
+                <h3>Ringkasan Belanja</h3>
+            </div>
+
+            <div class="summary-row">
+                <span>Total Produk</span>
+                <strong id="cart-summary-items">0 barang</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="cart-subtotal">Rp 0</strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row total-row">
+                <span>Total Harga</span>
+                <strong id="cart-total-price">Rp 0</strong>
+            </div>
+
+            <a href="{{ route('keranjang') }}" class="home-checkout-btn">
+                Lihat Keranjang →
+            </a>
+
+            <p class="cart-note">
+                🔒 Belanja lebih mudah dan nyaman bersama kami.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
 
 <!-- KATEGORI -->
 <section class="category-section" id="kategori">
@@ -294,12 +339,12 @@
             <p>Lampu</p>
         </a>
 
-        <a href="#sparepart" class="category-card" data-filter="aksesori">
-            <span>🪖</span>
-            <p>Aksesori</p>
+        <a href="{{ route('kategori.shockbreaker') }}" class="category-card">
+            <span>🔩</span>
+            <p>Shockbreaker</p>
         </a>
 
-        <a href="#sparepart" class="category-card" data-filter="kampas">
+         <a href="{{ route('kategori.kampasrem') }}" class="category-card">
             <span>⚙️</span>
             <p>Kampas Rem</p>
         </a>
@@ -406,30 +451,37 @@
     </section>
     @endauth
 
-    <!-- FOOTER -->
-    <footer id="footer">
-        <div class="footer-brand">
-            <h3>📍 Bengkel Nyonya Ahwei 🔧</h3>
-            <p>Jl. Pemuda No. 123, Semarang</p>
-        </div>
+    
+        <!-- FOOTER -->
+        <footer id="footer" class="main-footer">
 
-        <div class="footer-slogan">
-            Servis Sekarang,<br>
-            Perjalanan Lebih Aman! ♡
-        </div>
+            <div class="footer-container">
 
-        <a href="https://wa.me/" class="footer-btn">
-            Booking Sekarang →
-        </a>
+                <div class="footer-brand">
+                    <h3>📍 Bengkel Nyonya Ahwei 🔧</h3>
+                    <p>Jl. Pemuda No. 123, Semarang</p>
+                </div>
 
-        <div class="footer-social">
-            <span>◎</span>
-            <span>♪</span>
-            <span>☏</span>
-        </div>
+                <div class="footer-slogan">
+                    <p>Servis Sekarang,</p>
+                    <p>Perjalanan Lebih Aman! ♡</p>
+                </div>
 
-        <small>© 2026 Bengkel Nyonya Ahwei</small>
-    </footer>
+                <a href="https://wa.me/" class="footer-btn">
+                    Booking Sekarang →
+                </a>
+
+                <div class="footer-social">
+                    <span>◎</span>
+                    <span>♪</span>
+                    <span>☏</span>
+                </div>
+
+                <small>© 2026 Bengkel Nyonya Ahwei</small>
+
+            </div>
+
+        </footer>
 
     <!-- INTERAKSI KATEGORI DAN KERANJANG DEMO -->
     <script>
